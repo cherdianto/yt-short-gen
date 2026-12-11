@@ -1,10 +1,10 @@
-# Production stack for Coolify. OpenShorts is built from its pinned upstream commit
+# Production stack for Coolify. Built from cherdianto/openshorts-patched (upstream 8779f2e + mediapipe pin fix)
 # (git build context, no submodule needed). vendor/openshorts is only for local reading.
 # Coolify: Docker Compose build pack, domains on the `gateway` service (port 80).
 services:
   backend:
     build:
-      context: https://github.com/mutonby/openshorts.git#8779f2e6dd15e7ded49e63a41e964977025a3cd8
+      context: https://github.com/cherdianto/openshorts-patched.git#ce865f8da58aa1b75b010f8a7791dfaae3bc51f8
     mem_limit: 6g
     memswap_limit: 6g
     cpus: 8
@@ -25,7 +25,7 @@ services:
 
   renderer:
     build:
-      context: https://github.com/mutonby/openshorts.git#8779f2e6dd15e7ded49e63a41e964977025a3cd8
+      context: https://github.com/cherdianto/openshorts-patched.git#ce865f8da58aa1b75b010f8a7791dfaae3bc51f8
       dockerfile: render-service/Dockerfile
     mem_limit: 3g
     environment:
@@ -40,7 +40,7 @@ services:
 
   gateway:
     build:
-      context: https://github.com/mutonby/openshorts.git#8779f2e6dd15e7ded49e63a41e964977025a3cd8:dashboard
+      context: https://github.com/cherdianto/openshorts-patched.git#ce865f8da58aa1b75b010f8a7791dfaae3bc51f8:dashboard
       additional_contexts:
         gateway: ./gateway
       dockerfile_inline: |

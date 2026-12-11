@@ -9,7 +9,7 @@ cp .env.example .env   # fill in values, never commit .env
 ```
 
 ## Layout
-- `docker-compose.yml`: production stack, builds OpenShorts from its pinned commit via git context (backend 6 GB, renderer 3 GB, nginx gateway)
+- `docker-compose.yml`: production stack, builds OpenShorts from the patched fork cherdianto/openshorts-patched (upstream 8779f2e plus a mediapipe 0.10.15 pin, because 0.10.14 was removed from PyPI) via git context (backend 6 GB, renderer 3 GB, nginx gateway)
 - `gateway/`: nginx serving the dashboard, proxying the API, HTTP basic auth (OpenShorts has no login in self-host mode)
 - `vendor/openshorts`: upstream, pinned at 8779f2e. Update with `git -C vendor/openshorts checkout <sha>`
 
