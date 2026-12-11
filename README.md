@@ -18,7 +18,7 @@ cp .env.example .env   # fill in values, never commit .env
 - Build pack: Docker Compose, git submodules enabled
 - Domains on the `gateway` service (port 80): `https://clip.webcreatia.com,https://api-clip.webcreatia.com` (both reach the same gateway; the app uses same-origin API calls)
 - Env vars to set in Coolify: `BASIC_AUTH_USER`, `BASIC_AUTH_PASSWORD`, optional `WHISPER_MODEL`, `MAX_CONCURRENT_JOBS`, `OUTPUT_MAX_GB`, `YOUTUBE_COOKIES`
-- Gemini API key (Google AI Studio) is entered in the app's Settings page, not as server env
+- Gemini API key (Google AI Studio): set `GEMINI_API_KEY` in Coolify (server fallback, works for API/MCP too), or enter it per browser in the app's Settings page
 
 ## Status
 - [x] Repo, pinned upstream, compose, gateway (gateway image built and auth tested locally)
