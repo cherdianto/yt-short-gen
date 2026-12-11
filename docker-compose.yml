@@ -1,9 +1,10 @@
-# Production stack for Coolify. OpenShorts is pinned in vendor/openshorts (git submodule).
-# Coolify: Docker Compose build pack, submodules enabled, domain on the `gateway` service (port 80).
+# Production stack for Coolify. OpenShorts is built from its pinned upstream commit
+# (git build context, no submodule needed). vendor/openshorts is only for local reading.
+# Coolify: Docker Compose build pack, domains on the `gateway` service (port 80).
 services:
   backend:
     build:
-      context: ./vendor/openshorts
+      context: https://github.com/mutonby/openshorts.git#8779f2e6dd15e7ded49e63a41e964977025a3cd8
     mem_limit: 6g
     memswap_limit: 6g
     cpus: 8
@@ -24,7 +25,7 @@ services:
 
   renderer:
     build:
-      context: ./vendor/openshorts
+      context: https://github.com/mutonby/openshorts.git#8779f2e6dd15e7ded49e63a41e964977025a3cd8
       dockerfile: render-service/Dockerfile
     mem_limit: 3g
     environment:
@@ -39,10 +40,27 @@ services:
 
   gateway:
     build:
-      context: ./vendor/openshorts/dashboard
-      dockerfile: ../../../gateway/Dockerfile
+      context: https://github.com/mutonby/openshorts.git#8779f2e6dd15e7ded49e63a41e964977025a3cd8:dashboard
       additional_contexts:
         gateway: ./gateway
+      dockerfile_inline: |
+        # Build context: vendor/openshorts/dashboard (see docker-compose.yml)
+        FROM node:18-alpine AS build
+        WORKDIR /app
+        COPY package.json package-lock.json ./
+        RUN npm ci --no-audit --no-fund
+        COPY . .
+        # Empty = same-origin: the gateway proxies the API on the same domain.
+        ENV VITE_API_URL=""
+        RUN npm run build
+        
+        FROM nginx:alpine
+        RUN apk add --no-cache apache2-utils
+        COPY --from=build /app/dist /usr/share/nginx/html
+        COPY --from=gateway nginx.conf /etc/nginx/conf.d/default.conf
+        COPY --from=gateway entrypoint.sh /docker-entrypoint.d/40-basic-auth.sh
+        RUN chmod +x /docker-entrypoint.d/40-basic-auth.sh
+        EXPOSE 80
     environment:
       - BASIC_AUTH_USER=${BASIC_AUTH_USER:?set BASIC_AUTH_USER}
       - BASIC_AUTH_PASSWORD=${BASIC_AUTH_PASSWORD:?set BASIC_AUTH_PASSWORD}

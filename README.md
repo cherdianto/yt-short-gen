@@ -9,7 +9,7 @@ cp .env.example .env   # fill in values, never commit .env
 ```
 
 ## Layout
-- `docker-compose.yml`: production stack (backend 6 GB limit, renderer 3 GB, nginx gateway)
+- `docker-compose.yml`: production stack, builds OpenShorts from its pinned commit via git context (backend 6 GB, renderer 3 GB, nginx gateway)
 - `gateway/`: nginx serving the dashboard, proxying the API, HTTP basic auth (OpenShorts has no login in self-host mode)
 - `vendor/openshorts`: upstream, pinned at 8779f2e. Update with `git -C vendor/openshorts checkout <sha>`
 
