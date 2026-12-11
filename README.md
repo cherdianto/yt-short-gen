@@ -21,7 +21,8 @@ cp .env.example .env   # fill in values, never commit .env
 - Gemini API key (Google AI Studio): set `GEMINI_API_KEY` in Coolify (server fallback, works for API/MCP too), or enter it per browser in the app's Settings page
 
 ## Status
-- [x] Repo, pinned upstream, compose, gateway (gateway image built and auth tested locally)
-- [ ] Full backend image build not yet tested locally (large: torch, ffmpeg); first build happens on Coolify
-- [ ] Coolify application created and deployed
-- [ ] DNS/SSL check for the two domains
+- [x] Deployed and running on Coolify (app uuid `xbw7oooprhfszjjwfbmuftj9`): https://clip.webcreatia.com and https://api-clip.webcreatia.com (basic auth: user `admin`, password in local `.env` / Coolify env vars)
+- [x] Backend `/health/ready` and dashboard respond 200 through the gateway
+- [ ] Gemini API key not set yet (needed for AI clip selection): set `GEMINI_API_KEY` in Coolify and redeploy, or enter it in the app's Settings page
+- [ ] End-to-end clip test with a real video not done yet
+- Note: upstream OpenShorts pins `mediapipe==0.10.14`, which is gone from PyPI; we build from the fork `cherdianto/openshorts-patched` (0.10.15 plus a relaxed `pip check`). Check upstream before updating the fork.
