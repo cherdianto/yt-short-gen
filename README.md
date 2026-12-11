@@ -1,10 +1,27 @@
 # yt-short-gen
 
-AI clipping and short/reels generator, built on [OpenShorts](https://github.com/mutonby/openshorts) (MIT) and deployed on Coolify.
+AI clipping and short/reels generator built on [OpenShorts](https://github.com/mutonby/openshorts) (MIT), pinned as a git submodule in `vendor/openshorts`, deployed on Coolify.
+
+## Clone on a new device
+```bash
+git clone --recurse-submodules https://github.com/cherdianto/yt-short-gen.git
+cp .env.example .env   # fill in values, never commit .env
+```
+
+## Layout
+- `docker-compose.yml`: production stack (backend 6 GB limit, renderer 3 GB, nginx gateway)
+- `gateway/`: nginx serving the dashboard, proxying the API, HTTP basic auth (OpenShorts has no login in self-host mode)
+- `vendor/openshorts`: upstream, pinned at 8779f2e. Update with `git -C vendor/openshorts checkout <sha>`
+
+## Deployment (Coolify)
+- Coolify `http://103.75.84.159:8000`, project "Short Generator" (`gzlsoo08zymb3mikcdq1yft3`), env `production` (`ye4920paxwl4muavptopqcgu`), server `ea40e9y3wi9oncmfdqyqroei`
+- Build pack: Docker Compose, git submodules enabled
+- Domains on the `gateway` service (port 80): `https://clip.webcreatia.com,https://api-clip.webcreatia.com` (both reach the same gateway; the app uses same-origin API calls)
+- Env vars to set in Coolify: `BASIC_AUTH_USER`, `BASIC_AUTH_PASSWORD`, optional `WHISPER_MODEL`, `MAX_CONCURRENT_JOBS`, `OUTPUT_MAX_GB`, `YOUTUBE_COOKIES`
+- Gemini API key (Google AI Studio) is entered in the app's Settings page, not as server env
 
 ## Status
-Scaffolding. Next: pin OpenShorts, add Dockerfile/compose with a 6 GB memory limit, deploy to Coolify project "Short Generator".
-
-## Decisions
-- LLM: Google AI Studio (Gemini), see OpenShorts `.env.example`
-- Memory limit: 6 GB
+- [x] Repo, pinned upstream, compose, gateway (gateway image built and auth tested locally)
+- [ ] Full backend image build not yet tested locally (large: torch, ffmpeg); first build happens on Coolify
+- [ ] Coolify application created and deployed
+- [ ] DNS/SSL check for the two domains
