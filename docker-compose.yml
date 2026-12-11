@@ -5,9 +5,10 @@ services:
   backend:
     build:
       context: https://github.com/cherdianto/openshorts-patched.git#ce865f8da58aa1b75b010f8a7791dfaae3bc51f8
-    mem_limit: 6g
-    memswap_limit: 6g
-    cpus: 8
+    # Budget for this stack: 24 GB RAM / 12 cores. backend 18g + renderer 3g + gateway leaves headroom.
+    mem_limit: 18g
+    memswap_limit: 18g
+    cpus: 12
     environment:
       - WHISPER_MODEL=${WHISPER_MODEL:-small}
       - WHISPER_DEVICE=cpu
@@ -16,6 +17,11 @@ services:
       - OUTPUT_MAX_GB=${OUTPUT_MAX_GB:-40}
       - YOUTUBE_COOKIES=${YOUTUBE_COOKIES:-}
       - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      # Moment picker on OpenRouter (any OpenAI-compatible endpoint). Empty = unset = falls back to Gemini.
+      # Set in Coolify: LLM_BASE_URL=https://openrouter.ai/api/v1, LLM_API_KEY=<key>, LLM_MODEL=<model id>
+      - LLM_BASE_URL=${LLM_BASE_URL:-}
+      - LLM_API_KEY=${LLM_API_KEY:-}
+      - LLM_MODEL=${LLM_MODEL:-}
       - RENDER_SERVICE_URL=http://renderer:3100
     volumes:
       - output:/app/output

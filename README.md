@@ -9,7 +9,7 @@ cp .env.example .env   # fill in values, never commit .env
 ```
 
 ## Layout
-- `docker-compose.yml`: production stack, builds OpenShorts from the patched fork cherdianto/openshorts-patched (upstream 8779f2e plus a mediapipe 0.10.15 pin, because 0.10.14 was removed from PyPI) via git context (backend 6 GB, renderer 3 GB, nginx gateway)
+- `docker-compose.yml`: production stack, builds OpenShorts from the patched fork cherdianto/openshorts-patched (upstream 8779f2e plus a mediapipe 0.10.15 pin, because 0.10.14 was removed from PyPI) via git context (backend 18 GB / 12 cores, renderer 3 GB, nginx gateway; stack budget 24 GB / 12 cores)
 - `gateway/`: nginx serving the dashboard, proxying the API, HTTP basic auth (OpenShorts has no login in self-host mode)
 - `vendor/openshorts`: upstream, pinned at 8779f2e. Update with `git -C vendor/openshorts checkout <sha>`
 
@@ -23,6 +23,7 @@ cp .env.example .env   # fill in values, never commit .env
 ## Status
 - [x] Deployed and running on Coolify (app uuid `xbw7oooprhfszjjwfbmuftj9`): https://clip.webcreatia.com and https://api-clip.webcreatia.com (basic auth: user `admin`, password in local `.env` / Coolify env vars)
 - [x] Backend `/health/ready` and dashboard respond 200 through the gateway
-- [ ] Gemini API key not set yet (needed for AI clip selection): set `GEMINI_API_KEY` in Coolify and redeploy, or enter it in the app's Settings page
+- [x] Compose now passes `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL` (empty = unset, falls back to Gemini). For OpenRouter set in Coolify: `LLM_BASE_URL=https://openrouter.ai/api/v1`, `LLM_API_KEY`, `LLM_MODEL`, then redeploy
+- [ ] OpenRouter variables not yet set in Coolify (until then clip selection needs `GEMINI_API_KEY` or the key in the app's Settings page)
 - [ ] End-to-end clip test with a real video not done yet
 - Note: upstream OpenShorts pins `mediapipe==0.10.14`, which is gone from PyPI; we build from the fork `cherdianto/openshorts-patched` (0.10.15 plus a relaxed `pip check`). Check upstream before updating the fork.
