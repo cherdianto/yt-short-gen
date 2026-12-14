@@ -4,7 +4,7 @@
 services:
   backend:
     build:
-      context: https://github.com/cherdianto/openshorts-patched.git#bb09b8838e14c15e901b51af784955410f80ea3d
+      context: https://github.com/cherdianto/openshorts-patched.git#b959cc4a477d8edcde8e5cfe392ecb245abd9792
     # Budget for this stack: 24 GB RAM / 12 cores. backend 18g + renderer 3g + gateway leaves headroom.
     mem_limit: 18g
     memswap_limit: 18g
@@ -18,6 +18,10 @@ services:
       - YOUTUBE_COOKIES=${YOUTUBE_COOKIES:-}
       - GEMINI_API_KEY=${GEMINI_API_KEY:-}
       - COPY_LANGUAGE=${COPY_LANGUAGE:-Bahasa Indonesia}
+      - CLIP_PROFILE=${CLIP_PROFILE:-dakwah}
+      - CLIP_MIN_SECONDS=${CLIP_MIN_SECONDS:-30}
+      - CLIP_MAX_SECONDS=${CLIP_MAX_SECONDS:-90}
+      - WHISPER_CPU_THREADS=${WHISPER_CPU_THREADS:-12}
       # Moment picker on OpenRouter (any OpenAI-compatible endpoint). Empty = unset = falls back to Gemini.
       # Set in Coolify: LLM_BASE_URL=https://openrouter.ai/api/v1, LLM_API_KEY=<key>, LLM_MODEL=<model id>
       - LLM_BASE_URL=${LLM_BASE_URL:-}
@@ -32,7 +36,7 @@ services:
 
   renderer:
     build:
-      context: https://github.com/cherdianto/openshorts-patched.git#bb09b8838e14c15e901b51af784955410f80ea3d
+      context: https://github.com/cherdianto/openshorts-patched.git#b959cc4a477d8edcde8e5cfe392ecb245abd9792
       dockerfile: render-service/Dockerfile
     mem_limit: 3g
     environment:
@@ -47,7 +51,7 @@ services:
 
   gateway:
     build:
-      context: https://github.com/cherdianto/openshorts-patched.git#bb09b8838e14c15e901b51af784955410f80ea3d:dashboard
+      context: https://github.com/cherdianto/openshorts-patched.git#b959cc4a477d8edcde8e5cfe392ecb245abd9792:dashboard
       additional_contexts:
         gateway: ./gateway
       dockerfile_inline: |
