@@ -4,7 +4,7 @@
 services:
   backend:
     build:
-      context: https://github.com/cherdianto/openshorts-patched.git#ce865f8da58aa1b75b010f8a7791dfaae3bc51f8
+      context: https://github.com/cherdianto/openshorts-patched.git#d9eda8b08c549791107b0b64b6848e7c3919e74c
     # Budget for this stack: 24 GB RAM / 12 cores. backend 18g + renderer 3g + gateway leaves headroom.
     mem_limit: 18g
     memswap_limit: 18g
@@ -31,7 +31,7 @@ services:
 
   renderer:
     build:
-      context: https://github.com/cherdianto/openshorts-patched.git#ce865f8da58aa1b75b010f8a7791dfaae3bc51f8
+      context: https://github.com/cherdianto/openshorts-patched.git#d9eda8b08c549791107b0b64b6848e7c3919e74c
       dockerfile: render-service/Dockerfile
     mem_limit: 3g
     environment:
@@ -46,7 +46,7 @@ services:
 
   gateway:
     build:
-      context: https://github.com/cherdianto/openshorts-patched.git#ce865f8da58aa1b75b010f8a7791dfaae3bc51f8:dashboard
+      context: https://github.com/cherdianto/openshorts-patched.git#d9eda8b08c549791107b0b64b6848e7c3919e74c:dashboard
       additional_contexts:
         gateway: ./gateway
       dockerfile_inline: |

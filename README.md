@@ -26,4 +26,4 @@ cp .env.example .env   # fill in values, never commit .env
 - [x] Compose now passes `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL` (empty = unset, falls back to Gemini). For OpenRouter set in Coolify: `LLM_BASE_URL=https://openrouter.ai/api/v1`, `LLM_API_KEY`, `LLM_MODEL`, then redeploy
 - [ ] OpenRouter variables not yet set in Coolify (until then clip selection needs `GEMINI_API_KEY` or the key in the app's Settings page)
 - [ ] End-to-end clip test with a real video not done yet
-- Note: upstream OpenShorts pins `mediapipe==0.10.14`, which is gone from PyPI; we build from the fork `cherdianto/openshorts-patched` (0.10.15 plus a relaxed `pip check`). Check upstream before updating the fork.
+- Note: upstream OpenShorts pins `mediapipe==0.10.14`, which is gone from PyPI; we build from the fork `cherdianto/openshorts-patched` (0.10.15, a relaxed `pip check`, and Upload-Post key made optional in the dashboard). Check upstream before updating the fork.
